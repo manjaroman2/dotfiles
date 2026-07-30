@@ -8,7 +8,7 @@ GRAB_PID=$!
 ydotool --chain \
   key -d 0 16:1 16:0 \
   click -D 0 0xC1
-hyprctl dispatch movecursor 380 1270
+hyprctl dispatch movecursor 410 1260
 ydotool --chain \
   mousemove -x 1 -y 0 \
   mousemove -x -1 -y 0 \

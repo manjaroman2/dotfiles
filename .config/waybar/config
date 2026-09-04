@@ -49,14 +49,14 @@
     // Modules
     // -------------------------------------------------------------------------
 
-    "custom/mic": {
-        "format": "{}",
-        "return-type": "json",
-        "exec": "~/.config/waybar/mic-status.sh",
-        "interval": 1,
-        "signal": 10,
-        "on-click": "/home/marc/.config/waybar/mic-toggle.sh",
-    },
+    // "custom/mic": {
+    //     "format": "{}",
+    //     "return-type": "json",
+    //     "exec": "~/.config/waybar/mic-status.sh",
+    //     "interval": 1,
+    //     "signal": 10,
+    //     "on-click": "/home/marc/.config/waybar/mic-toggle.sh",
+    // },
 
     "custom/sp1": {
         "format": " | ",
@@ -180,10 +180,10 @@
         "format-alt": "{alt}: {}",
         "format-alt-click": "click-right",
         "interval": 3600,
-        "exec": "curl -s 'https://wttr.in/?format=1'",
+        "exec": "timeout 10 curl -s 'https://wttr.in/?format=1'",
         //"return-type": "json",
         //"exec": "~/.config/waybar/modules/weather.sh",
-        "exec-if": "ping wttr.in -c1"
+        "exec-if": "timeout 2 ping wttr.in -c1"
     },
     "custom/pacman": {
         "format": "<big>􏆲</big>  {}",
@@ -197,6 +197,7 @@
     },
 
     "custom/spotify": {
+        "interval": 1,
         "exec": "~/.config/waybar/mediaplayer.py --player spotify",
         "format": "{}  ",
         "return-type": "json",

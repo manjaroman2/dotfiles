@@ -7,8 +7,15 @@ function vi
         nvim $argv
     end
 end
-export PATH="$PATH:/home/marc/bin/"
+
+function qrenderdoc
+    WAYLAND_DISPLAY=qrenderdoc /usr/bin/qrenderdoc
+end
+
+export PATH="$PATH:$HOME/bin/"
+export PATH="$PATH:$HOME/.cargo/bin/"
 export PATH="$PATH:/usr/local/texlive/2025/bin/x86_64-linux"
+
 function fish_greeting
 end
 set -x PYENV_ROOT $HOME/.pyenv

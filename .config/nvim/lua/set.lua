@@ -20,6 +20,17 @@ vim.opt.backup = false
 vim.opt.undodir = os.getenv("HOME") .. "/.config/nvim/undodir"
 vim.opt.undofile = true
 
+vim.diagnostic.config({
+    virtual_text = false,
+    virtual_lines = {
+        current_line = true,
+    },
+})
+vim.cmd("filetype plugin indent off")
+
+-- enable .nvim.lua in projects
+vim.opt.exrc = true
+
 local function make_osc52_clipboard()
   local osc52 = require('vim.ui.clipboard.osc52')
   local copy_plus = osc52.copy('+')

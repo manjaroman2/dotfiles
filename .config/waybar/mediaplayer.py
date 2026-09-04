@@ -10,16 +10,19 @@ from gi.repository import Playerctl, GLib
 
 logger = logging.getLogger(__name__)
 
-
 def write_output(text, player):
-    logger.info('Writing output')
+    try:
+        output = {
+            'text': text,
+            'class': 'custom-' + player.props.player_name,
+            'alt': player.props.player_name
+        }
 
-    output = {'text': text,
-              'class': 'custom-' + player.props.player_name,
-              'alt': player.props.player_name}
+        sys.stdout.write(json.dumps(output) + '\n')
+        sys.stdout.flush()
 
-    sys.stdout.write(json.dumps(output) + '\n')
-    sys.stdout.flush()
+    except BrokenPipeError:
+        sys.exit(0)
 
 
 def on_play(player, status, manager):
@@ -36,8 +39,13 @@ def on_metadata(player, metadata, manager):
             ':ad:' in player.props.metadata['mpris:trackid']:
         track_info = 'AD PLAYING'
     elif player.get_artist() != '' and player.get_title() != '':
-        track_info = '{artist} - {title}'.format(artist=player.get_artist(),
-                                                 title=player.get_title())
+        try:
+            artist = player.get_artist()
+            title = player.get_title()
+        except Exception:
+            artist = ""
+            title = ""
+        track_info = '{artist} - {title}'.format(artist=artist, title=title)
     else:
         track_info = player.get_title()
 

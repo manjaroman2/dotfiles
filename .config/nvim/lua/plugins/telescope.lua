@@ -8,6 +8,9 @@ return {
 
     return {
       defaults = {
+        cache_picker = {
+          num_pickers = 10,
+        },
         mappings = {
             i = {
               ["<C-j>"] = actions.move_selection_next,

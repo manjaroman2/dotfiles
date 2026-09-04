@@ -49,6 +49,16 @@ vim.lsp.config("lua_ls", {})
 vim.lsp.enable("lua_ls")
 
 -- python
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "python",
+  callback = function()
+    vim.opt_local.expandtab = true
+    vim.opt_local.shiftwidth = 4
+    vim.opt_local.tabstop = 4
+    vim.opt_local.softtabstop = 4
+  end,
+})
+
 vim.lsp.config("ruff", {
   init_options = {
     settings = {
@@ -56,6 +66,7 @@ vim.lsp.config("ruff", {
     },
   },
 })
+
 vim.lsp.enable("ruff")
 
 local function find_venv_python()
@@ -154,4 +165,5 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
+map("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code Action" })
 

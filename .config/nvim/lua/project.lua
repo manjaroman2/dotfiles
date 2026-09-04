@@ -14,6 +14,44 @@ local root_markers = {
   "pyproject.toml",
 }
 
+local function in_tmux()
+    return vim.env.TMUX ~= nil
+end
+
+local function tmux_send(window, cmd)
+    vim.fn.system({
+        "tmux",
+        "send-keys",
+        "-t",
+        "dev:" .. window,
+        cmd,
+        "Enter",
+    })
+
+    vim.fn.system({
+        "tmux",
+        "select-window",
+        "-t",
+        "dev:" .. window,
+    })
+end
+
+vim.keymap.set("n", "<leader>mm", function()
+    if in_tmux() then
+        tmux_send("shell1", "cmake --build build")
+    else
+        vim.cmd("botright split | terminal cmake --build build")
+    end
+end, { desc = "Build" })
+
+vim.keymap.set("n", "<leader>mr", function()
+    if in_tmux() then
+        tmux_send("shell1", "cmake --build build --target run")
+    else
+        vim.cmd("botright split | terminal cmake --build build --target run")
+    end
+end, { desc = "Build and run" })
+
 local function path_exists(path)
   return vim.uv.fs_stat(path) ~= nil
 end

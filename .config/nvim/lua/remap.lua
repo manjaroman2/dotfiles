@@ -35,8 +35,10 @@ end
 -- end
 
 map("n", "0", "^");
+map("n", "<C-j>", "<C-b>")
 
 -- telescope
+map("n", "<leader>r", "<cmd>Telescope resume<cr>", { desc = "Resume Telescope"})
 map("n", "<leader>f", telescope_picker("find_files"), { desc = "Find files" })
 map("n", "<leader>g", telescope_picker("live_grep"), { desc = "Live grep" })
 map("n", "<leader>bb", telescope_picker("buffers"), { desc = "Find buffers" })

@@ -1,0 +1,13 @@
+#!/bin/sh
+
+SESSION="dev"
+
+if ! tmux has-session -t "$SESSION" 2>/dev/null; then
+    tmux new-session -d -s "$SESSION" -n shell1 fish
+    tmux new-window -t "$SESSION" -n shell2 fish
+    tmux new-window -t "$SESSION" -n shell3 fish
+
+    tmux select-window -t "$SESSION:shell1"
+fi
+
+tmux attach -t "$SESSION"

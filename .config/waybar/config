@@ -32,14 +32,14 @@
     ],
     "modules-right": [
         "backlight",
-        "custom/storage",
+        //"custom/storage",
         "memory",
         "cpu",
         "battery",
         "custom/mic",
         //"pulseaudio",
         "wireplumber",
-        "custom/screenshot_t",
+        //"custom/screenshot_t",
         "tray",
         "custom/power"
     ],

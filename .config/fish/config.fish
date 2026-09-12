@@ -1,5 +1,8 @@
 source /usr/share/cachyos-fish-config/cachyos-config.fish
 
+function fish_greeting
+end
+
 function vi
     if test (count $argv) -eq 0
         nvim .
@@ -16,8 +19,9 @@ export PATH="$PATH:$HOME/bin/"
 export PATH="$PATH:$HOME/.cargo/bin/"
 export PATH="$PATH:/usr/local/texlive/2025/bin/x86_64-linux"
 
-function fish_greeting
-end
+
+
+#pyenv
 set -x PYENV_ROOT $HOME/.pyenv
 fish_add_path $PYENV_ROOT/bin
 pyenv init - | source

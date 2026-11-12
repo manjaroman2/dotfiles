@@ -12,6 +12,7 @@ local mainMod = "SUPER"
 -- bindd = $mainMod, 5, Switch to workspace 5, workspace, 5
 -- bind = $mainMod, G, exec, notify-send -t 1500 "💻 Normal Mode" "Keybinds enabled" && hyprctl dispatch submap reset
 -- bind = , F24, exec, ~/.config/hypr/monk_micro.sh
+hl.bind("f24", hl.dsp.exec_cmd("~/.config/hypr/monk_micro.sh"))
 -- submap = reset
 
 hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(terminal))

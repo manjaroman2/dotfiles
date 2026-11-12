@@ -79,6 +79,25 @@ map("i", "<CR>", function()
   return vim.fn.pumvisible() == 1 and "<C-y>" or "<CR>"
 end, { desc = "Accept completion", expr = true, noremap = true })
 
+-- C insert \ for macro --
+vim.api.nvim_create_user_command("AlignBackslash", function(opts)
+    local col = 80
+
+    for lnum = opts.line1, opts.line2 do
+        local line = vim.api.nvim_buf_get_lines(0, lnum - 1, lnum, false)[1]
+
+        -- Remove existing trailing whitespace and backslash
+        line = line:gsub("%s*\\?$", "")
+
+        -- Pad to the desired column (1-indexed)
+        local padding = math.max(1, col - #line)
+
+        vim.api.nvim_buf_set_lines(0, lnum - 1, lnum, false, {
+            line .. string.rep(" ", padding) .. "\\"
+        })
+    end
+end, { range = true, desc = "Align trailing backslashes" })
+
 -- vim.api.nvim_create_autocmd("FileType", {
 --   group = remap_group,
 --   pattern = "zig",

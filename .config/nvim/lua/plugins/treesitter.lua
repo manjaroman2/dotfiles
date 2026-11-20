@@ -5,8 +5,6 @@ return {
   lazy = false,
   build = ":TSUpdate",
   config = function()
-    local remap = require("remap")
-
     require("nvim-treesitter.configs").setup({
       ensure_installed = {
         "lua",

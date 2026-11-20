@@ -3,24 +3,13 @@ return {
   branch = "0.1.x",
   dependencies = { "nvim-lua/plenary.nvim" },
   opts = function()
-    local actions = require("telescope.actions")
-    local remap = require("remap")
-
+    local telescope_ext = require("ext/telescope_ext")
     return {
       defaults = {
         cache_picker = {
           num_pickers = 10,
         },
-        mappings = {
-            i = {
-              ["<C-j>"] = actions.move_selection_next,
-              ["<C-k>"] = actions.move_selection_previous,
-            },
-            n = {
-              ["<C-j>"] = actions.move_selection_next,
-              ["<C-k>"] = actions.move_selection_previous,
-            },
-        },
+        mappings = telescope_ext.telescope_mappings(),
       },
       pickers = {
         buffers = {

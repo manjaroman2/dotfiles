@@ -1,5 +1,3 @@
-# source /usr/share/cachyos-fish-config/cachyos-config.fish
-
 function fish_greeting
 end
 
@@ -23,15 +21,3 @@ export PATH="$PATH:/usr/local/texlive/2025/bin/x86_64-linux"
 set -x PYENV_ROOT $HOME/.pyenv
 fish_add_path $PYENV_ROOT/bin
 pyenv init - | source
-
-# bun
-set --export BUN_INSTALL "$HOME/.bun"
-set --export PATH $BUN_INSTALL/bin $PATH
-
-set -gx JEV_API_KEY (cat ~/.jev_api_key)
-
-function _disable_git_prompt_on_sshfs --on-variable PWD
-    if string match -q "$HOME/studium*" $PWD
-        set -gx GIT_OPTIONAL_LOCKS 0
-    end
-end

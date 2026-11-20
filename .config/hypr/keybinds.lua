@@ -1,5 +1,7 @@
 local mainMod = "SUPER"
 
+local def = require("defaults")
+
 -- local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 
@@ -15,11 +17,11 @@ local mainMod = "SUPER"
 hl.bind("f24", hl.dsp.exec_cmd("~/.config/hypr/monk_micro.sh"))
 -- submap = reset
 
-hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + q", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + e", hl.dsp.exec_cmd(filemanager))
+hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(def.terminal))
+hl.bind(mainMod .. " + q", hl.dsp.exec_cmd(def.browser))
+hl.bind(mainMod .. " + e", hl.dsp.exec_cmd(def.filemanager))
 hl.bind(mainMod .. " + c", hl.dsp.window.close())
-hl.bind(mainMod .. " + r", hl.dsp.exec_cmd(applauncher))
+hl.bind(mainMod .. " + r", hl.dsp.exec_cmd(def.applauncher))
 hl.bind(mainMod .. " + v", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + f", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + u", hl.dsp.layout("togglesplit"))    -- dwindle only

@@ -132,6 +132,10 @@ vim.api.nvim_create_autocmd("BufWritePost", {
 vim.lsp.config("clangd", {})
 vim.lsp.enable("clangd")
 
+-- slang
+vim.lsp.config("slangd", {})
+vim.lsp.enable("slangd")
+
 -- go
 vim.lsp.config("gopls", {})
 vim.lsp.enable("gopls")

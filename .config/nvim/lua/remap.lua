@@ -35,7 +35,7 @@ end
 -- end
 
 map("n", "0", "^");
-map("n", "<C-j>", "<C-b>")
+map({"n", "v"}, "<C-j>", "<C-b>")
 
 -- telescope
 map("n", "<leader>r", "<cmd>Telescope resume<cr>", { desc = "Resume Telescope"})
@@ -126,5 +126,8 @@ end, { range = true, desc = "Align trailing backslashes" })
 -- })
 
 -- project.setup()
+
+vim.keymap.set("n", "<leader>jl", "<Plug>(VesselViewJumps)")
+vim.keymap.set("n", "<leader>jm", "<Plug>(VesselViewExternalJumps)")
 
 return M

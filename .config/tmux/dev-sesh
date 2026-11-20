@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+SESSION="dev"
+
+if ! tmux has-session -t "=$SESSION" 2>/dev/null; then
+    tmux new-session -d -s "$SESSION" fish
+    tmux new-window -t "$SESSION" fish
+    tmux new-window -t "$SESSION" fish
+    tmux select-window -t "$SESSION:1"
+fi
+
+if [ -n "${TMUX:-}" ]; then
+    tmux switch-client -t "$SESSION"
+else
+    tmux attach -t "$SESSION"
+fi

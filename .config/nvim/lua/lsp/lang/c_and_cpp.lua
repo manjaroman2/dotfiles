@@ -1,4 +1,15 @@
-vim.lsp.config("clangd", {})
+vim.filetype.add({
+    extension = {
+        c = "c",
+        h = "c",
+        cpp = "cpp",
+        hpp = "cpp",
+    },
+})
+vim.lsp.config("clangd", {
+    cmd = { "clangd" },
+    filetypes = { "c", "cpp", "objc", "objcpp" },
+})
 vim.lsp.enable("clangd")
 
 -- C insert \ for macro --

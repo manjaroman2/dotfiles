@@ -30,14 +30,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 
-require("lsp/lang/lua")
-require("lsp/lang/zig")
-require("lsp/lang/python")
-require("lsp/lang/typst")
-require("lsp/lang/c_and_cpp")
-require("lsp/lang/slang")
-require("lsp/lang/go")
-
 -- lsp keybinds --
 local function lsp_rename_and_save()
   vim.lsp.buf.rename()
@@ -73,3 +65,12 @@ end, { desc = "Snippet expand or jump" })
 map("i", "<CR>", function()
   return vim.fn.pumvisible() == 1 and "<C-y>" or "<CR>"
 end, { desc = "Accept completion", expr = true, noremap = true })
+
+require("lsp/lang/lua")
+require("lsp/lang/zig")
+require("lsp/lang/python")
+require("lsp/lang/typst")
+require("lsp/lang/c_and_cpp")
+require("lsp/lang/slang")
+require("lsp/lang/go")
+require("lsp/lang/makefile")

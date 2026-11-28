@@ -43,3 +43,17 @@ export PATH="$PATH:/usr/local/texlive/2025/bin/x86_64-linux"
 set -x PYENV_ROOT $HOME/.pyenv
 fish_add_path $PYENV_ROOT/bin
 pyenv init - | source
+
+# Interactive shell features
+if status is-interactive
+    # Enable command history autosuggestions
+    set -g fish_autosuggestion_enabled 1
+
+    # Enable syntax highlighting
+    set -g fish_color_autosuggestion brblack
+    set -g fish_color_command green
+    set -g fish_color_error red
+end
+
+# Load completions
+# fish_update_completions

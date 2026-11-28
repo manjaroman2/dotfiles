@@ -73,3 +73,5 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 -- hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
+-- bind = , F8, sendshortcut, CTRL SHIFT, M, class:^(discord)$
+hl.bind("F8", hl.dsp.send_shortcut({ mods = "CTRL + SHIFT", key = "M", window = "class:(discord)" }), { locked = true })
